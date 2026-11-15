@@ -1465,8 +1465,10 @@
 
 	skillAnimation();
 
-	if( $('.tlp-tooltip').length > 0 ) {
-		$('.tlp-tooltip').rtTooltip();
+	// Security: only bind tooltips inside the plugin's own container, never to
+	// stray .tlp-tooltip markup an untrusted author may place in post content.
+	if( $('.rt-team-container .tlp-tooltip').length > 0 ) {
+		$('.rt-team-container .tlp-tooltip').rtTooltip();
 	}
 
 	var RttmSlider = function ($slider) {

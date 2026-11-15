@@ -46,7 +46,11 @@ function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" =
     this.type = type;
     this.$element = $(element);
     this.options = this.getOptions(options);
-    this.$viewport = this.options.viewport && $($.isFunction(this.options.viewport) ? this.options.viewport.call(this, this.$element) : this.options.viewport.selector || this.options.viewport);
+    // Security: resolve the viewport through $(document).find() so the value is
+    // always treated as a selector, never parsed as HTML. A raw $( string ) lets
+    // a string like "<img src=x onerror=...>" run as markup. (Upstream Bootstrap
+    // 3.4.0 fix for the tooltip viewport sink.)
+    this.$viewport = this.options.viewport && $(document).find($.isFunction(this.options.viewport) ? this.options.viewport.call(this, this.$element) : this.options.viewport.selector || this.options.viewport);
     this.inState = {
       click: false,
       hover: false,
@@ -83,7 +87,26 @@ function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" =
   };
 
   Tooltip.prototype.getOptions = function (options) {
-    options = $.extend({}, this.getDefaults(), this.$element.data(), options);
+    // Security: only a small allow-list of presentational options may be read
+    // from the element's own data-* attributes. Markup/sink-bearing options
+    // (viewport, template, title, html, content, sanitize, ...) are NEVER taken
+    // from attributes, so untrusted post-content markup cannot drive them.
+    // Prevents stored XSS via data-viewport/data-template/data-title/data-html.
+    var DATA_WHITELIST = ['animation', 'placement', 'trigger', 'delay', 'padding'];
+    var elementData = this.$element.data();
+    var dataOptions = {};
+
+    if (elementData) {
+      for (var i = 0; i < DATA_WHITELIST.length; i++) {
+        var k = DATA_WHITELIST[i];
+
+        if (Object.prototype.hasOwnProperty.call(elementData, k)) {
+          dataOptions[k] = elementData[k];
+        }
+      }
+    }
+
+    options = $.extend({}, this.getDefaults(), dataOptions, options);
 
     if (options.delay && typeof options.delay == 'number') {
       options.delay = {

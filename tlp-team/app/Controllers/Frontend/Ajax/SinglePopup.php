@@ -61,7 +61,7 @@ class SinglePopup {
             $html .= '<script>mdPopUpSkillAnimation();</script>';
             wp_reset_postdata();
 			} else {
-				$html .= '<p>' . esc_html__( 'Selected is is not for team member', 'tlp-team' ) . '</p>';
+				$html .= '<p>' . esc_html__( 'Selected item is not a team member', 'tlp-team' ) . '</p>';
 			}
 		} else {
 			$html .= '<p>' . esc_html__( 'No item id found', 'tlp-team' ) . '</p>';
