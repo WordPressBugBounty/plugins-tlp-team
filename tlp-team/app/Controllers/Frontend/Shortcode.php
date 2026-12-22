@@ -129,11 +129,9 @@ class Shortcode {
 			}
 
 			array_push( $script, 'tlp-image-load-js' );
-			array_push( $style, 'tlp-scrollbar' );
 			array_push( $style, 'tlp-swiper' );
 			array_push( $style, 'rt-pagination' );
 			array_push( $script, 'rt-pagination' );
-			array_push( $script, 'tlp-scrollbar' );
 			array_push( $script, 'tlp-swiper' );
 			array_push( $style, 'tlp-fontawsome' );
 			array_push( $style, 'rt-team-css' );

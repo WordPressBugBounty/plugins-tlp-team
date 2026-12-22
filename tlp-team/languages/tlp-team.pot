@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: RadiusTheme\n"
 "Last-Translator: RadiusTheme\n"
-"POT-Creation-Date: 2026-11-15 05:40+0000\n"
+"POT-Creation-Date: 2026-12-22 11:02+0000\n"
 "Report-Msgid-Bugs-To: https://radiustheme.com/tlp-team-for-wordpress/\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -69,15 +69,15 @@ msgstr ""
 msgid "No taxonomy selected"
 msgstr ""
 
-#: templates/single-team.php:133, app/Helpers/Fns.php:714, app/Helpers/Fns.php:958, app/Helpers/Fns.php:1176
+#: templates/single-team.php:133, app/Helpers/Fns.php:734, app/Helpers/Fns.php:978, app/Helpers/Fns.php:1196
 msgid "Qualifications : "
 msgstr ""
 
-#: templates/single-team.php:137, app/Helpers/Fns.php:715, app/Helpers/Fns.php:959, app/Helpers/Fns.php:1177
+#: templates/single-team.php:137, app/Helpers/Fns.php:735, app/Helpers/Fns.php:979, app/Helpers/Fns.php:1197
 msgid "Professional Memberships : "
 msgstr ""
 
-#: templates/single-team.php:141, app/Helpers/Fns.php:716, app/Helpers/Fns.php:960, app/Helpers/Fns.php:1178
+#: templates/single-team.php:141, app/Helpers/Fns.php:736, app/Helpers/Fns.php:980, app/Helpers/Fns.php:1198
 msgid "Area of Expertise : "
 msgstr ""
 
@@ -89,7 +89,7 @@ msgstr ""
 msgid "Go Premium for More Features"
 msgstr ""
 
-#: app/Controllers/PostTypesController.php:94, app/Controllers/PostTypesController.php:116, app/Controllers/PostTypesController.php:118, app/Helpers/Fns.php:1791
+#: app/Controllers/PostTypesController.php:94, app/Controllers/PostTypesController.php:116, app/Controllers/PostTypesController.php:118, app/Helpers/Fns.php:1811
 msgid "Member"
 msgstr ""
 
@@ -145,7 +145,7 @@ msgstr ""
 msgid "Team Shortcode generator"
 msgstr ""
 
-#: app/Controllers/PostTypesController.php:159, app/Controllers/Admin/Metabox/ShortcodeMeta.php:256
+#: app/Controllers/PostTypesController.php:159, app/Controllers/Admin/Metabox/ShortcodeMeta.php:255
 msgid "Shortcode Generator"
 msgstr ""
 
@@ -294,136 +294,136 @@ msgstr ""
 msgid "%s file not found"
 msgstr ""
 
-#: app/Helpers/Fns.php:643, app/Helpers/Fns.php:826, app/Helpers/Fns.php:1056
+#: app/Helpers/Fns.php:663, app/Helpers/Fns.php:846, app/Helpers/Fns.php:1076
 msgid "Resume"
 msgstr ""
 
-#: app/Helpers/Fns.php:644, app/Helpers/Fns.php:827, app/Helpers/Fns.php:1057, app/Controllers/Frontend/Shortcode.php:941, app/Controllers/Admin/Ajax/Preview.php:276, app/Controllers/Frontend/Ajax/LoadMore.php:93, app/Controllers/Frontend/Ajax/LoadMore.php:94
+#: app/Helpers/Fns.php:664, app/Helpers/Fns.php:847, app/Helpers/Fns.php:1077, app/Controllers/Frontend/Shortcode.php:939, app/Controllers/Admin/Ajax/Preview.php:276, app/Controllers/Frontend/Ajax/LoadMore.php:93, app/Controllers/Frontend/Ajax/LoadMore.php:94
 msgid "Hire Me"
 msgstr ""
 
-#: app/Helpers/Fns.php:747, app/Helpers/Fns.php:986, app/Helpers/Fns.php:1204, app/Controllers/Frontend/Shortcode.php:942, app/Controllers/Admin/Ajax/Preview.php:279, app/Controllers/Frontend/Ajax/LoadMore.php:95, app/Controllers/Frontend/Ajax/SpecialLayout.php:94
+#: app/Helpers/Fns.php:767, app/Helpers/Fns.php:1006, app/Helpers/Fns.php:1224, app/Controllers/Frontend/Shortcode.php:940, app/Controllers/Admin/Ajax/Preview.php:279, app/Controllers/Frontend/Ajax/LoadMore.php:95, app/Controllers/Frontend/Ajax/SpecialLayout.php:94
 msgid "Read More"
 msgstr ""
 
-#: app/Helpers/Fns.php:765
+#: app/Helpers/Fns.php:785
 msgid "Previous member"
 msgstr ""
 
-#: app/Helpers/Fns.php:766
+#: app/Helpers/Fns.php:786
 msgid "Next member"
 msgstr ""
 
-#: app/Helpers/Fns.php:893, app/Helpers/Fns.php:1114
+#: app/Helpers/Fns.php:913, app/Helpers/Fns.php:1134
 msgid "Previous photo"
 msgstr ""
 
-#: app/Helpers/Fns.php:894, app/Helpers/Fns.php:1115
+#: app/Helpers/Fns.php:914, app/Helpers/Fns.php:1135
 msgid "Next photo"
 msgstr ""
 
 #. translators: %d: photo number.
-#: app/Helpers/Fns.php:899, app/Helpers/Fns.php:1120
+#: app/Helpers/Fns.php:919, app/Helpers/Fns.php:1140
 msgid "Photo %d"
 msgstr ""
 
-#: app/Helpers/Fns.php:1249
+#: app/Helpers/Fns.php:1269
 msgid "Latest post(s)"
 msgstr ""
 
-#: app/Helpers/Fns.php:1447
+#: app/Helpers/Fns.php:1467
 msgid "Custom image size"
 msgstr ""
 
-#: app/Helpers/Fns.php:1577
+#: app/Helpers/Fns.php:1597
 msgid "Default Image"
 msgstr ""
 
-#: app/Helpers/Fns.php:1792
+#: app/Helpers/Fns.php:1812
 msgid "Role"
 msgstr ""
 
-#: app/Helpers/Fns.php:1793, app/Helpers/Options.php:78, app/Helpers/Options.php:132, app/Helpers/Options.php:167, app/Controllers/Admin/AdminColumns.php:36
+#: app/Helpers/Fns.php:1813, app/Helpers/Options.php:78, app/Helpers/Options.php:132, app/Helpers/Options.php:167, app/Controllers/Admin/AdminColumns.php:36
 msgid "Email"
 msgstr ""
 
-#: app/Helpers/Fns.php:1794
+#: app/Helpers/Fns.php:1814
 msgid "Phone"
 msgstr ""
 
-#: app/Helpers/Fns.php:1795, app/Helpers/Options.php:86, app/Helpers/Options.php:170, app/Helpers/Options.php:254
+#: app/Helpers/Fns.php:1815, app/Helpers/Options.php:86, app/Helpers/Options.php:170, app/Helpers/Options.php:254
 msgid "Mobile"
 msgstr ""
 
-#: app/Helpers/Fns.php:1796, app/Helpers/Options.php:90, app/Helpers/Options.php:171
+#: app/Helpers/Fns.php:1816, app/Helpers/Options.php:90, app/Helpers/Options.php:171
 msgid "Fax"
 msgstr ""
 
-#: app/Helpers/Fns.php:1797, app/Helpers/Options.php:98, app/Helpers/Options.php:172, app/Controllers/Admin/AdminColumns.php:37
+#: app/Helpers/Fns.php:1817, app/Helpers/Options.php:98, app/Helpers/Options.php:172, app/Controllers/Admin/AdminColumns.php:37
 msgid "Location"
 msgstr ""
 
-#: app/Helpers/Fns.php:1798, app/Helpers/Options.php:133
+#: app/Helpers/Fns.php:1818, app/Helpers/Options.php:133
 msgid "Website"
 msgstr ""
 
-#: app/Helpers/Fns.php:1799, app/Widgets/Elementor/Sections/Settings.php:431
+#: app/Helpers/Fns.php:1819, app/Widgets/Elementor/Sections/Settings.php:431
 msgid "Social"
 msgstr ""
 
-#: app/Helpers/Fns.php:3173, app/Helpers/Options.php:40, app/Helpers/Options.php:1078, app/Controllers/Hooks/FilterHooks.php:94
+#: app/Helpers/Fns.php:3193, app/Helpers/Options.php:40, app/Helpers/Options.php:1078, app/Controllers/Hooks/FilterHooks.php:94
 msgid "Layout 3"
 msgstr ""
 
-#: app/Helpers/Fns.php:3178, app/Helpers/Options.php:41, app/Helpers/Options.php:43, app/Controllers/Hooks/FilterHooks.php:98
+#: app/Helpers/Fns.php:3198, app/Helpers/Options.php:41, app/Helpers/Options.php:43, app/Controllers/Hooks/FilterHooks.php:98
 msgid "Layout 4"
 msgstr ""
 
-#: app/Helpers/Fns.php:3183, app/Controllers/Hooks/FilterHooks.php:102
+#: app/Helpers/Fns.php:3203, app/Controllers/Hooks/FilterHooks.php:102
 msgid "Layout 5"
 msgstr ""
 
-#: app/Helpers/Fns.php:3188, app/Controllers/Hooks/FilterHooks.php:106
+#: app/Helpers/Fns.php:3208, app/Controllers/Hooks/FilterHooks.php:106
 msgid "Layout 6"
 msgstr ""
 
-#: app/Helpers/Fns.php:3193, app/Controllers/Hooks/FilterHooks.php:110
+#: app/Helpers/Fns.php:3213, app/Controllers/Hooks/FilterHooks.php:110
 msgid "Layout 7"
 msgstr ""
 
-#: app/Helpers/Fns.php:3198, app/Controllers/Hooks/FilterHooks.php:114
+#: app/Helpers/Fns.php:3218, app/Controllers/Hooks/FilterHooks.php:114
 msgid "Layout 8"
 msgstr ""
 
-#: app/Helpers/Fns.php:3203, app/Controllers/Hooks/FilterHooks.php:118
+#: app/Helpers/Fns.php:3223, app/Controllers/Hooks/FilterHooks.php:118
 msgid "Layout 9"
 msgstr ""
 
-#: app/Helpers/Fns.php:3208, app/Controllers/Hooks/FilterHooks.php:122
+#: app/Helpers/Fns.php:3228, app/Controllers/Hooks/FilterHooks.php:122
 msgid "Layout 10"
 msgstr ""
 
-#: app/Helpers/Fns.php:3213, app/Controllers/Hooks/FilterHooks.php:126
+#: app/Helpers/Fns.php:3233, app/Controllers/Hooks/FilterHooks.php:126
 msgid "Layout 11"
 msgstr ""
 
-#: app/Helpers/Fns.php:3218, app/Controllers/Hooks/FilterHooks.php:130
+#: app/Helpers/Fns.php:3238, app/Controllers/Hooks/FilterHooks.php:130
 msgid "Layout 12"
 msgstr ""
 
-#: app/Helpers/Fns.php:3223, app/Controllers/Hooks/FilterHooks.php:134
+#: app/Helpers/Fns.php:3243, app/Controllers/Hooks/FilterHooks.php:134
 msgid "Layout 13"
 msgstr ""
 
-#: app/Helpers/Fns.php:3228
+#: app/Helpers/Fns.php:3248
 msgid "Layout 17"
 msgstr ""
 
-#: app/Helpers/Fns.php:3233
+#: app/Helpers/Fns.php:3253
 msgid "Layout 18"
 msgstr ""
 
-#: app/Helpers/Fns.php:3238, app/Controllers/Hooks/FilterHooks.php:150
+#: app/Helpers/Fns.php:3258, app/Controllers/Hooks/FilterHooks.php:150
 msgid "Special 01"
 msgstr ""
 
@@ -991,7 +991,7 @@ msgstr ""
 msgid "Default Order"
 msgstr ""
 
-#: app/Helpers/Options.php:715, app/Controllers/Frontend/Shortcode.php:521, app/Controllers/Frontend/Shortcode.php:527, app/Controllers/Admin/Ajax/Preview.php:493, app/Controllers/Admin/Ajax/Preview.php:499
+#: app/Helpers/Options.php:715, app/Controllers/Frontend/Shortcode.php:519, app/Controllers/Frontend/Shortcode.php:525, app/Controllers/Admin/Ajax/Preview.php:493, app/Controllers/Admin/Ajax/Preview.php:499
 msgid "Sort By None"
 msgstr ""
 
@@ -1015,7 +1015,7 @@ msgstr ""
 msgid "Content type"
 msgstr ""
 
-#: app/Helpers/Options.php:762, app/Controllers/Admin/Metabox/ShortcodeMeta.php:338
+#: app/Helpers/Options.php:762, app/Controllers/Admin/Metabox/ShortcodeMeta.php:337
 msgid "Field Selection"
 msgstr ""
 
@@ -1268,7 +1268,7 @@ msgstr ""
 msgid "Team Widget (With Carousel)"
 msgstr ""
 
-#: app/Widgets/TeamCarousel.php:122, app/Widgets/TeamWidget.php:127, app/Controllers/Frontend/Shortcode.php:888, app/Controllers/Admin/Ajax/Preview.php:825
+#: app/Widgets/TeamCarousel.php:122, app/Widgets/TeamWidget.php:127, app/Controllers/Frontend/Shortcode.php:886, app/Controllers/Admin/Ajax/Preview.php:825
 msgid "No member found"
 msgstr ""
 
@@ -1360,23 +1360,23 @@ msgstr ""
 msgid "Team Member Showcase"
 msgstr ""
 
-#: app/Controllers/Frontend/Shortcode.php:485, app/Controllers/Frontend/Shortcode.php:435, app/Controllers/Frontend/Shortcode.php:467, app/Controllers/Admin/Ajax/Preview.php:457, app/Controllers/Admin/Ajax/Preview.php:406, app/Controllers/Admin/Ajax/Preview.php:438
+#: app/Controllers/Frontend/Shortcode.php:483, app/Controllers/Frontend/Shortcode.php:433, app/Controllers/Frontend/Shortcode.php:465, app/Controllers/Admin/Ajax/Preview.php:457, app/Controllers/Admin/Ajax/Preview.php:406, app/Controllers/Admin/Ajax/Preview.php:438
 msgid "All"
 msgstr ""
 
-#: app/Controllers/Frontend/Shortcode.php:556, app/Controllers/Admin/Ajax/Preview.php:527, app/Widgets/Elementor/Render/GridView.php:114, app/Widgets/Elementor/Render/IsotopeView.php:100, app/Widgets/Elementor/Render/SliderView.php:83
+#: app/Controllers/Frontend/Shortcode.php:554, app/Controllers/Admin/Ajax/Preview.php:527, app/Widgets/Elementor/Render/GridView.php:114, app/Widgets/Elementor/Render/IsotopeView.php:100, app/Widgets/Elementor/Render/SliderView.php:83
 msgid "Loading ..."
 msgstr ""
 
-#: app/Controllers/Frontend/Shortcode.php:596, app/Controllers/Admin/Ajax/Preview.php:567, app/Widgets/Elementor/Render/RenderHelpers.php:449
+#: app/Controllers/Frontend/Shortcode.php:594, app/Controllers/Admin/Ajax/Preview.php:567, app/Widgets/Elementor/Render/RenderHelpers.php:447
 msgid "Show all"
 msgstr ""
 
-#: app/Controllers/Frontend/Shortcode.php:940, app/Controllers/Admin/Ajax/Preview.php:278
+#: app/Controllers/Frontend/Shortcode.php:938, app/Controllers/Admin/Ajax/Preview.php:278
 msgid "My Resume"
 msgstr ""
 
-#: app/Controllers/Frontend/Shortcode.php:948, app/Controllers/Admin/Ajax/Preview.php:282, app/Widgets/Elementor/Render/RenderHelpers.php:185
+#: app/Controllers/Frontend/Shortcode.php:946, app/Controllers/Admin/Ajax/Preview.php:282, app/Widgets/Elementor/Render/RenderHelpers.php:183
 msgid "Load More"
 msgstr ""
 
@@ -1624,23 +1624,23 @@ msgstr ""
 msgid "Upgrade to pro"
 msgstr ""
 
-#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:264
+#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:263
 msgid "Layout Preview"
 msgstr ""
 
-#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:273
+#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:272
 msgid "Pro Documentation"
 msgstr ""
 
-#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:336
+#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:335
 msgid "Layout"
 msgstr ""
 
-#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:337, app/Widgets/Elementor/Sections/Layout.php:228
+#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:336, app/Widgets/Elementor/Sections/Layout.php:228
 msgid "Filtering"
 msgstr ""
 
-#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:339
+#: app/Controllers/Admin/Metabox/ShortcodeMeta.php:338
 msgid "Styling"
 msgstr ""
 

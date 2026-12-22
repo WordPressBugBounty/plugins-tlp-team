@@ -157,7 +157,6 @@ class ShortcodeMeta
                 'tlp-image-load-js',
                 'tlp-swiper',
                 'rt-pagination',
-                'tlp-scrollbar',
                 'rt-tooltip',
                 'tlp-actual-height-js',
                 'rttm-iso-filter',

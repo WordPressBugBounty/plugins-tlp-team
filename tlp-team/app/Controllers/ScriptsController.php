@@ -432,11 +432,6 @@ class ScriptsController {
 		];
 
 		$this->styles[] = [
-			'handle' => 'tlp-scrollbar',
-			'src'    => rttlp_team()->assets_url() . 'vendor/scrollbar/jquery.mCustomScrollbar.min.css',
-		];
-
-		$this->styles[] = [
 			'handle' => 'tlp-swiper',
 			'src'    => $this->get_swiper_src( 'css' ),
 		];
@@ -475,13 +470,6 @@ class ScriptsController {
 	 * @return object
 	 */
 	private function get_scripts() {
-		$this->scripts[] = [
-			'handle' => 'tlp-scrollbar',
-			'src'    => rttlp_team()->assets_url() . 'vendor/scrollbar/jquery.mCustomScrollbar.min.js',
-			'deps'   => [ 'jquery' ],
-			'footer' => true,
-		];
-
 		// Only our own handle: registering the generic `swiper` handle here (at init,
 		// before Elementor) would hijack Elementor's handle and run its widgets on our copy.
 		$this->scripts[] = [

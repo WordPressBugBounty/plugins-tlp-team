@@ -4,6 +4,7 @@
 .rt-elementor-container figure{width:100%;overflow:hidden}
 .rt-elementor-container img{max-width:100%;height:auto;vertical-align:middle}
 .rt-elementor-container .round-img img{border-radius:50%}
+.rt-elementor-container h3 .team-name a,.rt-elementor-container div.tlp-position a{font-family:inherit;font-style:inherit;line-height:inherit;text-transform:inherit;word-spacing:inherit}
 .rt-elementor-container .img-responsive{display:block;max-width:100%;margin:0 auto;height:auto}
 .rt-elementor-container .img-responsive.swiper-lazy:not(.swiper-lazy-loaded){visibility:hidden;opacity:0}
 .rt-elementor-container .swiper-lazy-preloader{width:30px;height:30px;margin-left:-15px;margin-top:-15px;border-width:2px;border-color:var(--rttm-primary-color);border-top-color:transparent}

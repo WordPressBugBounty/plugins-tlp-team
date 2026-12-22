@@ -2,9 +2,9 @@
 Contributors: techlabpro1, mamunnu
 Donate link:
 Tags: team, team showcase, team slider, team plugin, team members
-Stable tag: 6.0.7
+Stable tag: 6.0.8
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -267,6 +267,13 @@ If you like The Team Plugin, then consider checking out our other WordPress Plug
 08. Round Image Layout
 
 == Changelog ==
+
+= 6.0.8  ( December 22, 2026 ) =
+* Security: Hardened the team carousel/slider against stored cross-site scripting. Slider options are now rebuilt from a safe allow-list and sliders initialise only inside the plugin's own containers, so slider markup placed in post content can no longer control Swiper options (including the pagination bulletElement) to inject script. Thanks to Patchstack for the responsible disclosure.
+* Security: Hardened the Isotope / filterable layout against stored cross-site scripting. The bundled Isotope library no longer auto-initialises arbitrary markup from page content, and filter values are validated before use, so a crafted filter can no longer inject script. Thanks to Patchstack for the responsible disclosure.
+* Security: Hardened the single, multiple and smart popups against stored cross-site scripting by sanitising member and shortcode identifiers and building the popup gallery as safe DOM nodes.
+* Security: Fixed an unauthenticated content-injection issue in numbered pagination. Pagination links no longer carry square brackets from the request URL, so a crafted link can no longer make WordPress run arbitrary shortcodes in the rendered page. Thanks to Patchstack for the responsible disclosure.
+* Removed: The unused malihu custom scrollbar library, which could be abused to inject script through its theme attribute, has been removed.
 
 = 6.0.7  ( November 15, 2026 ) =
 * Improved: Team tooltip handling and minor code improvements.

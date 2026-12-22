@@ -2509,6 +2509,24 @@ div#rt-smart-modal-container .tlp-team-skill{
 .rt-team-container .short-bio a:hover {
 	text-decoration: none !important; }
 
+/* Name + designation links take their typography from their own element (the h3 /
+   .tlp-position div — what the Styling tab and the Elementor Name / Designation
+   controls style), never from the site's global link style. Elementor Site Settings →
+   Links (`.elementor-kit-N a`, `a:hover` — 0,2,1) and theme `a:hover` rules otherwise
+   re-type these links on hover: a hover line-height / font change resizes the link
+   under the cursor, hover drops, it resizes back, and the text visibly shakes.
+   (0,2,2) beats those globals in every state; no layout rule, Styling-tab rule or
+   Elementor control sets these properties on the link at a lower weight. Mirrored in
+   src/scss/frontend/base/_global.scss (free + pro) for the Elementor-only stylesheet. */
+.rt-team-container h3 .team-name a,
+.rt-team-container div.tlp-position a {
+	font-family: inherit;
+	font-style: inherit;
+	line-height: inherit;
+	text-transform: inherit;
+	word-spacing: inherit;
+}
+
 .rt-team-container .rt-paddingl0{
 	padding-left: 0px; }
 

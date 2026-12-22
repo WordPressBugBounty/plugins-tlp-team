@@ -669,7 +669,7 @@ class Preview {
 						$html .= "<div class='carousel-wrapper rt-pos-r'>";
 					}
 
-					$html .= '<div class="rt-carousel-holder ' . esc_attr( $carouselClass ) . '" data-options=' . wp_json_encode( $sliderOptions ) . '  dir="' . esc_attr( $rtlHtml ) . '">';
+					$html .= '<div class="rt-carousel-holder ' . esc_attr( $carouselClass ) . '" data-options="' . esc_attr( wp_json_encode( $sliderOptions ) ) . '"  dir="' . esc_attr( $rtlHtml ) . '">';
 					$html .= "<div class='swiper-wrapper'>";
 				}
 				$l5loop = 0;

@@ -64,7 +64,6 @@ class RenderHelpers {
 			}
 
 			// if ( rttlp_team()->has_pro() ) {
-			// array_push( $style, 'tlp-scrollbar' );
 			// }
 
 			if ( $pagi ) {
@@ -86,7 +85,6 @@ class RenderHelpers {
 			}
 
 			if ( rttlp_team()->has_pro() ) {
-				// array_push( $script, 'tlp-scrollbar' );
 				array_push( $script, 'rt-tooltip' );
 			}
 

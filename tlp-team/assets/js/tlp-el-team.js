@@ -88,6 +88,7 @@
 /* 0 */
 /***/ (function(module, exports) {
 
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 (function ($) {
   'use strict';
 
@@ -135,7 +136,7 @@
             IsotopeWrap.isotope($.extend({
               itemSelector: '.isotope-item',
               filter: function filter() {
-                return buttonFilter ? $(this).is(buttonFilter) : true;
+                return buttonFilter ? $(this).is(rttmFilterToken(buttonFilter)) : true;
               }
             }, isIsotope.closest('.rt-row').hasClass('ttp-even') ? {
               layoutMode: 'fitRows'
@@ -200,8 +201,85 @@
       }
     });
   }
+
+  /**
+   * Security: `data-options` is page markup, so anyone who can write post content can
+   * forge it, and Swiper prints several of its options (`pagination.bulletElement`, ...)
+   * as raw HTML. Never hand it over as is: rebuild it from the keys our PHP prints, as
+   * plain numbers and booleans only. `breakpoints` can carry any Swiper option, so it is
+   * rebuilt the same way. A new slider option in PHP has to be added here too.
+   *
+   * @param {Object} raw Parsed `data-options`.
+   * @return {Object} Safe Swiper options.
+   */
+  function rttmFilterToken(value) {
+    // Security: the Isotope filter reaches jQuery `.is()`, which parses a positional /
+    // HTML-ish selector string as HTML (running onerror handlers). `data-filter` is page
+    // markup a post author can forge, so allow only what the renderer ever emits: `*` or a
+    // single `.classname` token. Anything else falls back to `*` (show all).
+    value = String(value == null ? '' : value);
+    return /^(?:\*|\.[\w-]+)$/.test(value) ? value : '*';
+  }
+  function rttmSliderOptions(raw) {
+    var clean = {},
+      isObject = function isObject(value) {
+        return !!value && 'object' === _typeof(value);
+      },
+      has = function has(source, key) {
+        return Object.prototype.hasOwnProperty.call(source, key);
+      },
+      copy = function copy(source, target, numbers, booleans) {
+        numbers.forEach(function (key) {
+          var value = has(source, key) ? source[key] : null;
+          if ('string' === typeof value && value.trim()) {
+            value = Number(value);
+          }
+          if ('number' === typeof value && isFinite(value) && value >= 0) {
+            target[key] = value;
+          }
+        });
+        booleans.forEach(function (key) {
+          if (has(source, key)) {
+            target[key] = [true, 1, '1', 'true'].indexOf(source[key]) !== -1;
+          }
+        });
+        return target;
+      };
+    if (!isObject(raw)) {
+      return clean;
+    }
+    copy(raw, clean, ['slidesPerView', 'slidesPerGroup', 'spaceBetween', 'speed'], ['loop', 'autoHeight', 'rtl']);
+    if (isObject(raw.autoplay)) {
+      clean.autoplay = copy(raw.autoplay, {}, ['delay'], ['pauseOnMouseEnter', 'disableOnInteraction']);
+    }
+    if (isObject(raw.breakpoints)) {
+      clean.breakpoints = {};
+      Object.keys(raw.breakpoints).forEach(function (width) {
+        var point = raw.breakpoints[width];
+        if (!/^\d+$/.test(width) || !isObject(point)) {
+          return;
+        }
+        clean.breakpoints[width] = copy(point, {}, ['slidesPerView', 'slidesPerGroup', 'spaceBetween'], []);
+        if (isObject(point.pagination)) {
+          clean.breakpoints[width].pagination = copy(point.pagination, {}, [], ['dynamicBullets']);
+        }
+      });
+    }
+    return clean;
+  }
+
+  /**
+   * The sliders this plugin printed: ones inside its own wrappers, not a stray
+   * `.rttm-carousel-slider` in post content. Only a second layer - the wrapper classes can
+   * be forged too, rttmSliderOptions() is what makes the options safe.
+   */
+  function rttmSliders() {
+    return jQuery('.rttm-carousel-slider').filter(function () {
+      return 'team-member-profile-gallery' === this.id || jQuery(this).closest('.rt-team-container, .rt-elementor-container, .tlp-widget-holder, .rttmp-team-builder, .rttmp-builder-team-details, ' + '#tlp-modal, #tlp-popup-wrap, #tlp-el-popup-wrap, #rt-smart-modal-container, #rt-el-smart-modal-container').length > 0;
+    });
+  }
   function rtSliderInit() {
-    $('.rttm-carousel-slider').each(function () {
+    rttmSliders().each(function () {
       $(this).rttm_slider();
     });
   }
@@ -242,7 +320,7 @@
       }
     };
     this.slider_enabled = 'function' === typeof Swiper;
-    this.options = Object.assign({}, this.defaultOptions, this.$slider.data('options') || {});
+    this.options = Object.assign({}, this.defaultOptions, rttmSliderOptions(this.$slider.data('options')));
     // Swiper 9+ has no lazy module; lazy images are native `loading="lazy"` ones.
     delete this.options.lazy;
     delete this.options.preloadImages;

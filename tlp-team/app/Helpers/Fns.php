@@ -422,6 +422,26 @@ class Fns {
 		}
 	}
 
+	/**
+	 * Pagination link with shortcode brackets neutralised.
+	 *
+	 * get_pagenum_link() keeps every query key of the current request, so an
+	 * unauthenticated visitor can smuggle `[shortcode]` syntax through the URL
+	 * into a link we print. Our block/shortcode output is later run through
+	 * do_shortcode() on the_content, so core would execute that injected
+	 * shortcode. esc_url() (already applied inside get_pagenum_link) blocks
+	 * quote and <> breakout but not the square brackets, so encode them here as
+	 * %5B / %5D. Browsers decode them transparently; real pagination is
+	 * unaffected (our own `paged` arg carries no brackets).
+	 *
+	 * @param int $page Page number.
+	 *
+	 * @return string
+	 */
+	private static function paged_link( $page ) {
+		return str_replace( [ '[', ']' ], [ '%5B', '%5D' ], get_pagenum_link( $page ) );
+	}
+
 	public static function custom_pagination( $pages = '', $range = 4, $page_num = null ) {
 		$html      = null;
 		$showitems = ( $range * 2 ) + 1;
@@ -452,25 +472,25 @@ class Fns {
 			}
 
 			if ( $paged > 2 && $paged > $range + 1 && $showitems < $pages ) {
-				$html .= "<li><a href='" . get_pagenum_link( 1 ) . "' aria-label='First'>&laquo;<span class='hidden-xs'> First</span></a></li>";
+				$html .= "<li><a href='" . self::paged_link( 1 ) . "' aria-label='First'>&laquo;<span class='hidden-xs'> First</span></a></li>";
 			}
 
 			if ( $paged > 1 && $showitems < $pages ) {
-				$html .= "<li><a href='" . get_pagenum_link( $paged - 1 ) . "' aria-label='Previous'>&lsaquo;<span class='hidden-xs'> Previous</span></a></li>";
+				$html .= "<li><a href='" . self::paged_link( $paged - 1 ) . "' aria-label='Previous'>&lsaquo;<span class='hidden-xs'> Previous</span></a></li>";
 			}
 
 			for ( $i = 1; $i <= $pages; $i ++ ) {
 				if ( 1 != $pages && ( ! ( $i >= $paged + $range + 1 || $i <= $paged - $range - 1 ) || $pages <= $showitems ) ) {
-					$html .= ( $paged == $i ) ? '<li class="active"><span>' . $i . '</span></li>' : "<li><a href='" . get_pagenum_link( $i ) . "'>" . $i . '</a></li>';
+					$html .= ( $paged == $i ) ? '<li class="active"><span>' . $i . '</span></li>' : "<li><a href='" . self::paged_link( $i ) . "'>" . $i . '</a></li>';
 				}
 			}
 
 			if ( $paged < $pages && $showitems < $pages ) {
-				$html .= '<li><a href="' . get_pagenum_link( $paged + 1 ) . "\"  aria-label='Next'><span class='hidden-xs'>Next </span>&rsaquo;</a></li>";
+				$html .= '<li><a href="' . self::paged_link( $paged + 1 ) . "\"  aria-label='Next'><span class='hidden-xs'>Next </span>&rsaquo;</a></li>";
 			}
 
 			if ( $paged < $pages - 1 && $paged + $range - 1 < $pages && $showitems < $pages ) {
-				$html .= "<li><a href='" . get_pagenum_link( $pages ) . "' aria-label='Last'><span class='hidden-xs'>Last </span>&raquo;</a></li>";
+				$html .= "<li><a href='" . self::paged_link( $pages ) . "' aria-label='Last'><span class='hidden-xs'>Last </span>&raquo;</a></li>";
 			}
 
 			$html .= '</ul>';

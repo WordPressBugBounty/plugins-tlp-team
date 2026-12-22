@@ -18,7 +18,7 @@
 				popupBg = container.attr("data-popup-bg"),
 				id = $.trim(container.attr('id')),
 				randId = id.replace("rt-team-container-", ""),
-				scID = $.trim(container.attr("data-sc-id")),
+				scID = rttmScId(container.attr('data-sc-id')),
 				mdPopup = $('.ttp-single-md-popup', container),
 				multiPopup = $('.ttp-multi-popup', document),
 				$default_order_by = $('.rt-order-by-action .order-by-default', container),
@@ -165,7 +165,7 @@
 					return contentLoader.find('.rt-grid-item').map(function () {
 						var _self = $(this);
 						if (_self.is(":visible")) {
-							return _self.attr("data-id");
+							return rttmMemberId(_self.attr('data-id')) || null;
 						}
 					}).get();
 				},
@@ -425,7 +425,7 @@
 						IsotopeWrap.isotope($.extend({
 							itemSelector: '.isotope-item',
 							filter: function () {
-								return buttonFilter ? $(this).is(buttonFilter) : true;
+								return buttonFilter ? $(this).is(rttmFilterToken(buttonFilter)) : true;
 							}
 						}, isIsotope.closest('.rt-row').hasClass('ttp-even')
 							? { layoutMode: 'fitRows' }
@@ -613,7 +613,7 @@
 			function ttpCollectSingleMembers() {
 				singleMemberIds = [];
 				container.find('.ttp-single-md-popup[data-id]').each(function () {
-					var mid = String($(this).attr('data-id'));
+					var mid = rttmMemberId($(this).attr('data-id'));
 					if (mid && singleMemberIds.indexOf(mid) === -1) {
 						singleMemberIds.push(mid);
 					}
@@ -621,7 +621,7 @@
 			}
 
 			function ttpOpenSinglePopup(id, isStep) {
-				id = String(id);
+				id = rttmMemberId(id);
 				var data = "action=tlp_md_popup_single&id=" + id + "&tlp_nonce=" + ttp.nonce;
 
 				$.ajax({
@@ -848,7 +848,7 @@
 					return false;
 				}
 
-				var current = String(self.attr('data-id')),
+				var current = rttmMemberId(self.attr('data-id')),
 					contentLoader = $('.rt-row.rt-content-loader', container),
 					itemArray = $.map(getItemsArray(contentLoader), function (v) { return String(v); }),
 					$wrap = ttpSpBuild(scID);
@@ -892,7 +892,7 @@
 					return;
 				}
 
-				var current = String(self.attr('data-id')),
+				var current = rttmMemberId(self.attr('data-id')),
 					contentLoader = self.parents('.rt-team-container').children('.rt-row.rt-content-loader'),
 					itemArray = $.map(getItemsArray(contentLoader), function (v) { return String(v); }),
 					$wrap = ttpMpopBuild();
@@ -1250,7 +1250,7 @@
 			return false;
 		});
 		$wrap.on('click', '.rttm-mpop-thumb', function () {
-			var id = String($(this).attr('data-id')),
+			var id = rttmMemberId($(this).attr('data-id')),
 				list = $wrap.data('rttmList') || [],
 				cur = String($wrap.data('rttmCurrent'));
 			if (id === cur) {
@@ -1298,21 +1298,25 @@
 		}
 
 		if ($strip.data('rttmFor') !== list.join(',')) {
-			var html = '';
+			// Built as elements, not as an HTML string: the photo URL and alt text come from
+			// the page, and a quote in either would otherwise break out into markup.
+			$strip.empty();
 			$.each(list, function (i, id) {
 				var $img = container.find('.rt-grid-item[data-id="' + id + '"]').first().find('img').first(),
 					src = $img.attr('src') || '',
-					alt = ($img.attr('alt') || '').replace(/"/g, '');
-				html +=
-					'<button type="button" class="rttm-mpop-thumb" data-id="' + id + '" aria-label="' + alt + '">' +
-					(src ? '<img src="' + src + '" alt="' + alt + '" />' : '') +
-					'</button>';
+					alt = $img.attr('alt') || '',
+					$thumb = $('<button type="button" class="rttm-mpop-thumb"></button>').attr({ 'data-id': id, 'aria-label': alt });
+
+				if (src) {
+					$('<img />').attr({ src: src, alt: alt }).appendTo($thumb);
+				}
+				$strip.append($thumb);
 			});
-			$strip.html(html).data('rttmFor', list.join(','));
+			$strip.data('rttmFor', list.join(','));
 		}
 
 		$strip.find('.rttm-mpop-thumb').each(function () {
-			$(this).toggleClass('is-active', String($(this).attr('data-id')) === String(current));
+			$(this).toggleClass('is-active', rttmMemberId($(this).attr('data-id')) === String(current));
 		});
 	}
 
@@ -1430,11 +1434,6 @@
 	$(window).on('load resize', function () {
 		navResize();
 		HeightResize();
-		if ($(".tlp-md-content").length) {
-			$(".tlp-md-content").mCustomScrollbar({
-				scrollbarPosition: "outside"
-			});
-		}
 	});
 	$.fn.alterClass = function (removals, additions) {
 		var self = this;
@@ -1491,7 +1490,7 @@
 		};
 
 		this.slider_enabled = 'function' === typeof Swiper;
-		this.options = Object.assign({}, this.defaultOptions, this.$slider.data('options') || {});
+		this.options = Object.assign({}, this.defaultOptions, rttmSliderOptions(this.$slider.data('options')));
 		// Swiper 9+ has no lazy module; lazy images are native `loading="lazy"` ones.
 		delete this.options.lazy;
 		delete this.options.preloadImages;
@@ -1577,8 +1576,116 @@
 
 })(jQuery);
 
+/**
+ * Security: `data-id` / `data-sc-id` are page markup a post author can forge, and they
+ * end up in popup HTML, selectors and AJAX bodies. A member ID is only ever a number...
+ *
+ * @param {*} value Raw `data-id`.
+ * @return {string} Digits only, or '' when it is not an ID.
+ */
+function rttmMemberId(value) {
+	return String(parseInt(value, 10) || '');
+}
+
+/**
+ * ...and a shortcode ID is a number or a plain word ("elementor").
+ *
+ * @param {*} value Raw `data-sc-id`.
+ * @return {string} Letters, digits, `_` and `-` only.
+ */
+function rttmScId(value) {
+	return String(value || '').replace(/[^\w-]/g, '');
+}
+
+/**
+ * Security: `data-options` is page markup, so anyone who can write post content can
+ * forge it, and Swiper prints several of its options (`pagination.bulletElement`, ...)
+ * as raw HTML. Never hand it over as is: rebuild it from the keys our PHP prints, as
+ * plain numbers and booleans only. `breakpoints` can carry any Swiper option, so it is
+ * rebuilt the same way. A new slider option in PHP has to be added here too.
+ *
+ * @param {Object} raw Parsed `data-options`.
+ * @return {Object} Safe Swiper options.
+ */
+function rttmFilterToken(value) {
+	// Security: the Isotope filter reaches jQuery `.is()`, which parses a positional /
+	// HTML-ish selector string as HTML (running onerror handlers). `data-filter` is page
+	// markup a post author can forge, so allow only what the renderer ever emits: `*` or a
+	// single `.classname` token. Anything else falls back to `*` (show all).
+	value = String(value == null ? '' : value);
+	return /^(?:\*|\.[\w-]+)$/.test(value) ? value : '*';
+}
+function rttmSliderOptions(raw) {
+	var clean = {},
+		isObject = function (value) {
+			return !!value && 'object' === typeof value;
+		},
+		has = function (source, key) {
+			return Object.prototype.hasOwnProperty.call(source, key);
+		},
+		copy = function (source, target, numbers, booleans) {
+			numbers.forEach(function (key) {
+				var value = has(source, key) ? source[key] : null;
+
+				if ('string' === typeof value && value.trim()) {
+					value = Number(value);
+				}
+				if ('number' === typeof value && isFinite(value) && value >= 0) {
+					target[key] = value;
+				}
+			});
+			booleans.forEach(function (key) {
+				if (has(source, key)) {
+					target[key] = [true, 1, '1', 'true'].indexOf(source[key]) !== -1;
+				}
+			});
+			return target;
+		};
+
+	if (!isObject(raw)) {
+		return clean;
+	}
+
+	copy(raw, clean, ['slidesPerView', 'slidesPerGroup', 'spaceBetween', 'speed'], ['loop', 'autoHeight', 'rtl']);
+
+	if (isObject(raw.autoplay)) {
+		clean.autoplay = copy(raw.autoplay, {}, ['delay'], ['pauseOnMouseEnter', 'disableOnInteraction']);
+	}
+
+	if (isObject(raw.breakpoints)) {
+		clean.breakpoints = {};
+		Object.keys(raw.breakpoints).forEach(function (width) {
+			var point = raw.breakpoints[width];
+
+			if (!/^\d+$/.test(width) || !isObject(point)) {
+				return;
+			}
+			clean.breakpoints[width] = copy(point, {}, ['slidesPerView', 'slidesPerGroup', 'spaceBetween'], []);
+			if (isObject(point.pagination)) {
+				clean.breakpoints[width].pagination = copy(point.pagination, {}, [], ['dynamicBullets']);
+			}
+		});
+	}
+
+	return clean;
+}
+
+/**
+ * The sliders this plugin printed: ones inside its own wrappers, not a stray
+ * `.rttm-carousel-slider` in post content. Only a second layer - the wrapper classes can
+ * be forged too, rttmSliderOptions() is what makes the options safe.
+ */
+function rttmSliders() {
+	return jQuery('.rttm-carousel-slider').filter(function () {
+		return 'team-member-profile-gallery' === this.id || jQuery(this).closest(
+			'.rt-team-container, .rt-elementor-container, .tlp-widget-holder, .rttmp-team-builder, .rttmp-builder-team-details, ' +
+			'#tlp-modal, #tlp-popup-wrap, #tlp-el-popup-wrap, #rt-smart-modal-container, #rt-el-smart-modal-container'
+		).length > 0;
+	});
+}
+
 function rtSliderInit($) {
-	$('.rttm-carousel-slider').each(function () {
+	rttmSliders().each(function () {
 		$(this).rttm_slider();
 	});
 }
@@ -1603,9 +1710,6 @@ function skillAnimation() {
 
 function mdPopUpSkillAnimation() {
 	rtSliderInit(jQuery);
-	jQuery('#tlp-modal .tlp-md-content').mCustomScrollbar({
-		scrollbarPosition: 'outside'
-	});
 	jQuery('#tlp-modal .tlp-tooltip').rtTooltip();
 	jQuery('#tlp-modal .tlp-team-skill').find('.fill').css('width', '0%');
 
@@ -1640,6 +1744,8 @@ function tlpSingleTeamScript() {
 }
 
 function RTElementThumbCarousel(container, options, instance, index) {
+	options = rttmSliderOptions(options);
+
 	// Params
 	var mainSlider = container.find('.rttm-carousel-main').addClass('instance-' + index),
 		navSlider = container.find('.ttp-carousel-thumb').addClass('instance-' + index),

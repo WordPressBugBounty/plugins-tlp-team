@@ -37,6 +37,15 @@
 	border-radius: 50%;
 }
 
+.rt-elementor-container h3 .team-name a,
+.rt-elementor-container div.tlp-position a {
+	font-family: inherit;
+	font-style: inherit;
+	line-height: inherit;
+	text-transform: inherit;
+	word-spacing: inherit;
+}
+
 .rt-elementor-container .img-responsive {
 	display: block;
 	max-width: 100%;

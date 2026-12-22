@@ -100,7 +100,7 @@ class TeamCarousel extends WP_Widget {
 
 		$teamQuery = new \WP_Query( $args_q );
 		$html      = '<div class="tlp-widget-holder rt-pos-r">';
-		$html     .= '<div div id=' . esc_attr( $caroID ) . ' class="rt-carousel-holder swiper rttm-carousel-slider standard-nav rt-pos-s ' . esc_attr( $hasDots ) . '" data-options=' . wp_json_encode( $sliderOptions ) . ' dir="' . esc_attr( $rtlHtml ) . '">';
+		$html     .= '<div div id=' . esc_attr( $caroID ) . ' class="rt-carousel-holder swiper rttm-carousel-slider standard-nav rt-pos-s ' . esc_attr( $hasDots ) . '" data-options="' . esc_attr( wp_json_encode( $sliderOptions ) ) . '" dir="' . esc_attr( $rtlHtml ) . '">';
 		$html     .= '<div class="swiper-wrapper">';
 
 		if ( $teamQuery->have_posts() ) {
